@@ -1,20 +1,16 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { SQLiteProvider } from 'expo-sqlite';
+import { migrateDbIfNeeded } from './src/database/init';
+import { ThemeProvider } from './src/theme/ThemeContext';
+import AppNavigatorWrapper from './src/navigation/AppNavigator';
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SQLiteProvider databaseName="micanasta.db" onInit={migrateDbIfNeeded}>
+      <ThemeProvider>
+        <AppNavigatorWrapper />
+      </ThemeProvider>
+    </SQLiteProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
